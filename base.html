@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ 'en' if lang == 'en' else 'zh-CN' }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}PyMonitor{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="shell">
+{% if session.get('user_id') %}
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-icon">P</span><span>PyMonitor</span></a>
+  <div class="nav-label">{{ tr('工作区','WORKSPACE') }}</div>
+  <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">▦ <span>{{ tr('仪表盘','Dashboard') }}</span></a>
+  <a class="nav-link {% if request.endpoint in ['monitors_page','monitor_detail'] %}active{% endif %}" href="{{ url_for('monitors_page') }}">◉ <span>{{ tr('监控项目','Monitors') }}</span></a>
+  <a class="nav-link" href="{{ url_for('public_status') }}" target="_blank">↗ <span>{{ tr('公共状态页','Public status') }}</span></a>
+  <div class="nav-label">{{ tr('系统','SYSTEM') }}</div>
+  <a class="nav-link {% if request.endpoint == 'settings' %}active{% endif %}" href="{{ url_for('settings') }}">⚙ <span>{{ tr('设置','Settings') }}</span></a>
+  <div class="sidebar-bottom"><div class="user-chip"><span class="avatar">{{ session.get('username','A')[0]|upper }}</span><span>{{ session.get('username') }}</span></div><a class="nav-link" href="{{ url_for('logout') }}">⇥ <span>{{ tr('退出登录','Log out') }}</span></a></div>
+</aside>
+{% endif %}
+<main class="main {% if not session.get('user_id') %}main-auth{% endif %}">
+{% if session.get('user_id') %}
+<header class="topbar"><div><span class="eyebrow">MONITORING PLATFORM</span><h1>{% block heading %}{{ tr('仪表盘','Dashboard') }}{% endblock %}</h1></div><div class="top-actions"><a class="lang-switch" href="{{ url_for('set_language', language='en' if lang == 'zh' else 'zh') }}">{{ 'EN' if lang == 'zh' else '中文' }}</a><span class="live-dot"></span><span class="muted small">{{ tr('系统运行中','System operational') }}</span></div></header>
+{% else %}
+<div class="auth-lang"><a class="lang-switch" href="{{ url_for('set_language', language='en' if lang == 'zh' else 'zh') }}">{{ 'EN' if lang == 'zh' else '中文' }}</a></div>
+{% endif %}
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+<footer>PyMonitor <span>·</span> {{ tr('轻量级网站监控','Lightweight uptime monitoring') }} <span>·</span> v1.0</footer>
+</main>
+</div>
+{% block scripts %}{% endblock %}
+</body></html>

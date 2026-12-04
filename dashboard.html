@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block heading %}{{ tr('仪表盘','Dashboard') }}{% endblock %}
+{% block content %}
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-top"><span>{{ tr('监控总数','Total monitors') }}</span><span class="stat-icon">◉</span></div><div class="stat-number">{{ total }}</div><div class="stat-foot">{{ tr('已配置的监控项目','Configured monitors') }}</div></div>
+<div class="stat-card"><div class="stat-top"><span>{{ tr('在线','Online') }}</span><span class="status-dot up"></span></div><div class="stat-number green">{{ up }}</div><div class="stat-foot">{{ tr('运行正常','Operating normally') }}</div></div>
+<div class="stat-card"><div class="stat-top"><span>{{ tr('离线','Offline') }}</span><span class="status-dot down"></span></div><div class="stat-number red">{{ down }}</div><div class="stat-foot">{{ tr('需要关注','Needs attention') }}</div></div>
+<div class="stat-card"><div class="stat-top"><span>{{ tr('等待检测','Pending') }}</span><span class="stat-icon">◷</span></div><div class="stat-number">{{ pending }}</div><div class="stat-foot">{{ tr('尚无检测结果','Awaiting first check') }}</div></div>
+</div>
+<div class="section-head"><div><h2>{{ tr('监控状态','Monitor status') }}</h2><p class="muted">{{ tr('所有监控项目的实时状态','Live status of all monitors') }}</p></div><a class="btn primary" href="{{ url_for('monitors_page') }}">＋ {{ tr('管理监控','Manage monitors') }}</a></div>
+<div class="panel table-panel">
+{% if monitors %}<div class="table-scroll"><table><thead><tr><th>{{ tr('名称','Name') }}</th><th>{{ tr('类型','Type') }}</th><th>{{ tr('目标','Target') }}</th><th>{{ tr('状态','Status') }}</th><th>{{ tr('响应时间','Latency') }}</th><th>{{ tr('最近检测','Last check') }}</th></tr></thead><tbody>
+{% for m in monitors %}<tr><td><a class="strong-link" href="{{ url_for('monitor_detail', monitor_id=m.id) }}">{{ m.name }}</a></td><td><span class="type-pill">{{ m.type|upper }}</span></td><td class="target-cell">{{ m.target }}</td><td><span class="state {{ m.last_status }}">{{ tr('在线','Up') if m.last_status=='up' else (tr('离线','Down') if m.last_status=='down' else tr('等待中','Pending')) }}</span></td><td>{{ (m.last_latency|string + ' ms') if m.last_latency is not none else '—' }}</td><td class="muted">{{ m.last_check or '—' }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty"><div class="empty-icon">◉</div><h3>{{ tr('还没有监控项目','No monitors yet') }}</h3><p>{{ tr('添加第一个网站或服务器，开始监控运行状态。','Add your first website or server to start monitoring.') }}</p><a class="btn primary" href="{{ url_for('monitors_page') }}">＋ {{ tr('添加监控','Add monitor') }}</a></div>{% endif %}
+</div>
+<div class="bottom-note"><span class="live-dot"></span>{{ tr('后台自动检测已启用，默认每 60 秒检查一次。','Background checks are enabled. Default interval: 60 seconds.') }}</div>
+{% endblock %}

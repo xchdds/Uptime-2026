@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}{{ tr('服务状态','Service status') }} · PyMonitor{% endblock %}
+{% block content %}
+<div class="status-public"><div class="public-brand"><span class="brand-icon">P</span> PyMonitor</div><div class="public-hero"><div class="public-check">✓</div><h1>{{ tr('服务状态','Service status') }}</h1><p>{{ tr('以下为当前公开监控项目状态','Current status of publicly listed monitors') }}</p></div>
+<div class="panel public-list">{% for m in monitors %}<div class="public-row"><div><strong>{{ m.name }}</strong><div class="muted tiny">{{ m.type|upper }} · {{ m.last_check or tr('等待检测','Awaiting check') }}</div></div><span class="state {{ m.last_status }}">{{ tr('正常运行','Operational') if m.last_status=='up' else (tr('服务异常','Service issue') if m.last_status=='down' else tr('检测中','Checking')) }}</span></div>{% else %}<div class="empty">{{ tr('暂无公开监控项目','No public monitors yet') }}</div>{% endfor %}</div><div class="public-foot">PyMonitor · {{ tr('自动更新状态','Automatically updated status') }}</div></div>
+{% endblock %}
