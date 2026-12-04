@@ -13,8 +13,13 @@ const port = service.port();
 const env = {
   ...process.env,
   PORT: String(port),
-  SECRET_KEY: input.secretKey.expose(),
 };
+
+// Absent when the platform variable has no value yet; the app then uses its
+// own fallback for an unset SECRET_KEY.
+if (input.secretKey) {
+  env.SECRET_KEY = input.secretKey.expose();
+}
 
 if (input.telegramBotToken) {
   env.TELEGRAM_BOT_TOKEN = input.telegramBotToken.expose();

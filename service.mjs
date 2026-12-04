@@ -20,7 +20,7 @@ export default compute({
     dependencies: "external",
   }),
   input: type({
-    secretKey: secretString(),
+    secretKey: secretString().optional(),
     telegramBotToken: secretString().optional(),
     telegramChatId: field(type("string")).optional(),
   }),
