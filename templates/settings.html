@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block heading %}{{ tr('设置','Settings') }}{% endblock %}
+{% block content %}
+<div class="section-head"><div><h2>{{ tr('账户安全','Account security') }}</h2><p class="muted">{{ tr('修改管理员登录密码','Change administrator password') }}</p></div></div>
+<div class="panel settings-panel"><form method="post" class="form-stack">
+<label>{{ tr('当前密码','Current password') }}<input type="password" name="old_password" required autocomplete="current-password"></label>
+<label>{{ tr('新密码','New password') }}<input type="password" name="new_password" required minlength="8" autocomplete="new-password"><small>{{ tr('至少 8 位。','At least 8 characters.') }}</small></label>
+<button class="btn primary">{{ tr('更新密码','Update password') }}</button>
+</form></div>
+<div class="panel info-panel"><h3>{{ tr('运行配置','Runtime configuration') }}</h3><p>CHECK_INTERVAL：{{ check_interval }}{{ tr(' 秒',' seconds') }}</p><p>{{ tr('Telegram 通知通过环境变量 TELEGRAM_BOT_TOKEN 和 TELEGRAM_CHAT_ID 配置。','Configure Telegram using TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID environment variables.') }}</p></div>
+{% endblock %}
