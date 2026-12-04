@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ tr('登录','Login') }} · PyMonitor{% endblock %}
+{% block content %}
+<div class="login-wrap"><div class="login-card">
+<div class="brand centered"><span class="brand-icon">P</span><span>PyMonitor</span></div>
+<div class="login-heading">{{ tr('欢迎回来','Welcome back') }}</div><p class="muted">{{ tr('登录以管理你的监控项目','Sign in to manage your monitors') }}</p>
+<form method="post" class="form-stack">
+<label>{{ tr('用户名','Username') }}<input name="username" autocomplete="username" required placeholder="admin"></label>
+<label>{{ tr('密码','Password') }}<input name="password" type="password" autocomplete="current-password" required placeholder="••••••••"></label>
+<button class="btn primary full">{{ tr('登录','Sign in') }} <span>→</span></button>
+</form><div class="login-hint">{{ tr('首次登录使用部署时设置的 ADMIN_USER 和 ADMIN_PASSWORD','Use ADMIN_USER and ADMIN_PASSWORD configured during deployment') }}</div>
+</div></div>
+{% endblock %}
