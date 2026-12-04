@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block heading %}{{ tr('监控项目','Monitors') }}{% endblock %}
+{% block content %}
+<div class="section-head"><div><h2>{{ tr('管理监控','Manage monitors') }}</h2><p class="muted">{{ tr('添加网站、服务器和网络服务监控','Add websites, servers and network service checks') }}</p></div></div>
+<div class="panel form-panel"><div class="panel-title"><div class="panel-title-icon">＋</div><div><h3>{{ tr('添加新监控','Add a new monitor') }}</h3><p class="muted">{{ tr('填写目标地址并选择检测类型','Enter a target and choose a check type') }}</p></div></div>
+<form method="post" action="{{ url_for('add_monitor') }}" class="monitor-form">
+<label>{{ tr('监控名称','Monitor name') }}<input name="name" required maxlength="100" placeholder="{{ tr('例如：我的网站','e.g. My website') }}"></label>
+<label>{{ tr('监控类型','Monitor type') }}<select name="type"><option value="https">HTTPS</option><option value="http">HTTP</option><option value="tcp">TCP</option><option value="ping">Ping</option><option value="ssl">SSL</option></select></label>
+<label class="wide">{{ tr('目标地址','Target') }}<input name="target" required placeholder="https://example.com / example.com:443 / 1.1.1.1"><small>{{ tr('TCP 格式：主机名:端口；Ping 填写域名或 IP；SSL 填写域名。','TCP: hostname:port; Ping: hostname or IP; SSL: hostname.') }}</small></label>
+<label>{{ tr('检测间隔（秒）','Check interval (seconds)') }}<input name="interval" type="number" min="15" max="3600" value="60"></label>
+<div class="form-submit"><button class="btn primary">＋ {{ tr('创建监控','Create monitor') }}</button></div>
+</form></div>
+<div class="section-head compact"><div><h2>{{ tr('现有监控','Existing monitors') }} <span class="count">{{ monitors|length }}</span></h2></div></div>
+<div class="panel table-panel">{% if monitors %}<div class="table-scroll"><table><thead><tr><th>{{ tr('名称 / 目标','Name / Target') }}</th><th>{{ tr('类型','Type') }}</th><th>{{ tr('状态','Status') }}</th><th>{{ tr('间隔','Interval') }}</th><th>{{ tr('操作','Actions') }}</th></tr></thead><tbody>
+{% for m in monitors %}<tr><td><a class="strong-link" href="{{ url_for('monitor_detail', monitor_id=m.id) }}">{{ m.name }}</a><div class="muted tiny target-cell">{{ m.target }}</div></td><td><span class="type-pill">{{ m.type|upper }}</span></td><td><span class="state {{ m.last_status }}">{{ tr('在线','Up') if m.last_status=='up' else (tr('离线','Down') if m.last_status=='down' else tr('等待中','Pending')) }}</span>{% if not m.enabled %}<span class="muted tiny">{{ tr('已暂停','Paused') }}</span>{% endif %}</td><td>{{ m.interval }}s</td><td><div class="actions"><form method="post" action="{{ url_for('toggle_monitor',monitor_id=m.id) }}"><button class="btn small-btn">{{ tr('暂停','Pause') if m.enabled else tr('启用','Enable') }}</button></form><form method="post" action="{{ url_for('delete_monitor',monitor_id=m.id) }}" onsubmit="return confirm('{{ tr('确定删除这个监控项目？','Delete this monitor?') }}')"><button class="btn small-btn danger-btn">{{ tr('删除','Delete') }}</button></form></div></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty"><p>{{ tr('尚未创建监控项目。','No monitors created yet.') }}</p></div>{% endif %}</div>
+{% endblock %}
